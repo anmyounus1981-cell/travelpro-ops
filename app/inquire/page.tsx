@@ -9,9 +9,17 @@ import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = { title: "Travel inquiry | TravelPro Dhaka", description: travelCopy.en.tagline };
+type InquiryPageProps = {
+  searchParams: Promise<{ offer?: string | string[]; lang?: string | string[] }>;
+};
 
-export default async function InquiryPage({ searchParams }: { searchParams: Promise<{ offer?: string | string[]; lang?: string | string[] }> }) {
+export async function generateMetadata({ searchParams }: InquiryPageProps): Promise<Metadata> {
+  const language = travelLanguage((await searchParams).lang);
+  const copy = travelCopy[language];
+  return { title: copy.inquiryTitle, description: copy.formIntro };
+}
+
+export default async function InquiryPage({ searchParams }: InquiryPageProps) {
   const { offer: offerParam, lang } = await searchParams;
   const language = travelLanguage(lang);
   const copy = travelCopy[language];

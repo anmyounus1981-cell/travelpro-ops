@@ -1,5 +1,6 @@
 "use server";
 
+import { contactIssue, passengerCountIssue, travelIssue } from "@/lib/inquiry-form-validation";
 import { isOfferId } from "@/lib/offers";
 
 import { createHmac } from "node:crypto";
@@ -81,30 +82,8 @@ function buildLandingPayload(formData: FormData) {
   const contactEmail = readText(formData, "contactEmail", 254);
   const contactPhone = readText(formData, "contactPhone", 16);
 
-  if (!contactName) {
-    throw new Error("Enter your name or contact person name.");
-  }
-
-  if (clientType === "corporate" && !companyName) {
-    throw new Error("Enter the company name.");
-  }
-
-  if (!contactEmail && !contactPhone) {
-    throw new Error("Enter an email address or phone number.");
-  }
-
-  if (
-    contactEmail &&
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)
-  ) {
-    throw new Error("Enter a valid email address.");
-  }
-
-  if (contactPhone && !/^\+[1-9][0-9]{7,14}$/.test(contactPhone)) {
-    throw new Error(
-      "Include the phone country code, for example +8801700000000.",
-    );
-  }
+  const issue = contactIssue({ clientType, companyName, contactName, contactEmail, contactPhone });
+  if (issue) throw new Error(issue.message);
 
   return {
     version: 1,
@@ -127,39 +106,8 @@ function readTravelFields(formData: FormData, serviceType: string) {
   const returnDate = readText(formData, "returnDate", 10);
   const notes = readText(formData, "notes", 4000);
 
-  for (const [label, code] of [
-    ["Origin", origin],
-    ["Destination", destination],
-  ]) {
-    if (code && !/^[A-Z]{3}$/.test(code)) {
-      throw new Error(`${label} must be a three-letter airport code.`);
-    }
-  }
-
-  for (const value of [departureDate, returnDate]) {
-    if (!value) continue;
-
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-      throw new Error("Travel dates must use YYYY-MM-DD.");
-    }
-
-    const parsedDate = new Date(`${value}T00:00:00.000Z`);
-
-    if (
-      !Number.isFinite(parsedDate.getTime()) ||
-      parsedDate.toISOString().slice(0, 10) !== value
-    ) {
-      throw new Error("Enter a valid travel date.");
-    }
-  }
-
-  if (returnDate && !departureDate) {
-    throw new Error("Enter a departure date before a return date.");
-  }
-
-  if (returnDate && returnDate < departureDate) {
-    throw new Error("Return date cannot precede departure.");
-  }
+  const issue = travelIssue({ origin, destination, departureDate, returnDate });
+  if (issue) throw new Error(issue.message);
 
   const travel: Record<string, string | number> = {};
 
@@ -174,10 +122,8 @@ function readTravelFields(formData: FormData, serviceType: string) {
     const cabin = readText(formData, "cabinClass", 30);
 
     if (countText) {
-      if (!/^[1-9]\d{0,2}$/.test(countText)) {
-        throw new Error("Passenger count must be an integer from 1 to 999.");
-      }
-
+      const issue = passengerCountIssue(countText);
+      if (issue) throw new Error(issue.message);
       travel.passengerCount = Number(countText);
     }
 

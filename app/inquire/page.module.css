@@ -202,3 +202,8 @@
 .offer { margin: 1rem clamp(1rem, 4vw, 2.5rem) 0; }
 .submitButton { background: #192942; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: #86602f; box-shadow: 0 0 0 3px #edcea088; }
+
+.fields { border: 0; margin: 0; padding: 0; display: grid; gap: 1rem; min-width: 0; }
+.field [aria-invalid="true"] { border-color: #b91c1c; }
+.success p, .error p { color: inherit; overflow-wrap: anywhere; }
+.error button { text-decoration: underline; }
