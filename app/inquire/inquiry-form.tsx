@@ -57,6 +57,7 @@ function validateForm(form: HTMLFormElement, payload: FormData): InquiryFieldIss
 export default function InquiryForm({ siteKey, offer, language }: { siteKey: string; offer?: PublicOffer; language: TravelLanguage }) {
   const copy = travelCopy[language].form;
   const statusId = useId();
+  const contactHelpId = useId();
   const container = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const pending = useRef<FormData | null>(null);
@@ -120,8 +121,12 @@ export default function InquiryForm({ siteKey, offer, language }: { siteKey: str
     }
   }
 
-  function fieldFeedback(name: InquiryFieldIssue["field"]) {
-    return invalidField === name ? { "aria-invalid": true, "aria-describedby": statusId } : {};
+  function fieldFeedback(name: InquiryFieldIssue["field"], helpId?: string) {
+    const invalid = invalidField === name;
+    return {
+      "aria-invalid": invalid || undefined,
+      "aria-describedby": [helpId, invalid ? statusId : undefined].filter(Boolean).join(" ") || undefined,
+    };
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -197,10 +202,10 @@ export default function InquiryForm({ siteKey, offer, language }: { siteKey: str
         </div>
         {company && <label className={styles.field}>{copy.company}<input name="corporateClient" {...fieldFeedback("corporateClient")} maxLength={200} required /></label>}
         <label className={styles.field}>{company ? copy.person : copy.name}<input name="contactName" {...fieldFeedback("contactName")} autoComplete="name" maxLength={200} required /></label>
-        <p>{copy.contact}</p>
+        <p id={contactHelpId}>{copy.contact}</p>
         <div className={styles.grid}>
-          <label className={styles.field}>{copy.email}<input name="contactEmail" {...fieldFeedback("contactEmail")} type="email" autoComplete="email" maxLength={254} /></label>
-          <label className={styles.field}>{copy.phone}<input name="contactPhone" {...fieldFeedback("contactPhone")} type="tel" autoComplete="tel" placeholder="+880…" maxLength={16} /></label>
+          <label className={styles.field}>{copy.email}<input name="contactEmail" {...fieldFeedback("contactEmail", contactHelpId)} type="email" autoComplete="email" maxLength={254} /></label>
+          <label className={styles.field}>{copy.phone}<input name="contactPhone" {...fieldFeedback("contactPhone", contactHelpId)} type="tel" autoComplete="tel" placeholder="+880…" maxLength={16} /></label>
         </div>
         <div className={styles.grid}>
           <label className={styles.field}>{copy.origin}<input name="origin" {...fieldFeedback("origin")} placeholder="DAC" maxLength={3} /></label>

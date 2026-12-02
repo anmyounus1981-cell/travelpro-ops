@@ -33,8 +33,8 @@ export const travelCopy = {
     form: {
       clientType: "Client type", individual: "Individual / Retail", corporate: "Corporate", service: "Service",
       flight: "Flight booking", visa: "Visa support", package: "Travel package", consultation: "Consultation",
-      company: "Company name", person: "Contact person", name: "Full name",
-      contact: "Provide an email address or a phone number with country code.", email: "Email", phone: "Phone / WhatsApp",
+      company: "Company name", person: "Contact person (required)", name: "Full name (required)",
+      contact: "At least one is required: email or a phone / WhatsApp number with country code.", email: "Email", phone: "Phone / WhatsApp",
       origin: "Origin airport code", destination: "Destination airport code", departure: "Departure date", returnDate: "Return date",
       passengers: "Passengers", cabin: "Cabin preference", anyCabin: "No preference", economy: "Economy", premium: "Premium economy",
       business: "Business", first: "First", notes: "Travel requirements",
@@ -67,8 +67,8 @@ export const travelCopy = {
     form: {
       clientType: "গ্রাহকের ধরন", individual: "ব্যক্তিগত", corporate: "কর্পোরেট", service: "সেবার ধরন",
       flight: "ফ্লাইট বুকিং", visa: "ভিসা সহায়তা", package: "ভ্রমণ প্যাকেজ", consultation: "পরামর্শ",
-      company: "প্রতিষ্ঠানের নাম", person: "যোগাযোগের ব্যক্তির নাম", name: "পুরো নাম",
-      contact: "ইমেইল ঠিকানা অথবা দেশের কোডসহ ফোন নম্বর দিন।", email: "ইমেইল", phone: "ফোন / হোয়াটসঅ্যাপ",
+      company: "প্রতিষ্ঠানের নাম", person: "যোগাযোগের ব্যক্তির নাম (আবশ্যক)", name: "পুরো নাম (আবশ্যক)",
+      contact: "অন্তত একটি দিন: ইমেইল ঠিকানা অথবা দেশের কোডসহ ফোন / হোয়াটসঅ্যাপ নম্বর।", email: "ইমেইল", phone: "ফোন / হোয়াটসঅ্যাপ",
       origin: "যাত্রার বিমানবন্দর কোড", destination: "গন্তব্যের বিমানবন্দর কোড", departure: "যাত্রার তারিখ", returnDate: "ফেরার তারিখ",
       passengers: "যাত্রীসংখ্যা", cabin: "পছন্দের কেবিন শ্রেণি", anyCabin: "নির্দিষ্ট পছন্দ নেই", economy: "ইকোনমি", premium: "প্রিমিয়াম ইকোনমি",
       business: "বিজনেস", first: "ফার্স্ট", notes: "ভ্রমণের প্রয়োজনীয় বিবরণ",

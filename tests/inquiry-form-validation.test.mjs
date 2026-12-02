@@ -2,17 +2,21 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { contactIssue, passengerCountIssue, travelIssue } from "../lib/inquiry-form-validation.ts";
 
-test("contact validation requires a company for corporate and an email or phone for all inquiries", () => {
+test("contact validation requires a name, a company for corporate, and at least one contact method", () => {
   const fields = {
     clientType: "individual", companyName: "", contactName: "Example",
     contactEmail: "", contactPhone: "",
   };
   assert.equal(contactIssue(fields)?.field, "contactEmail");
+  assert.equal(contactIssue({ ...fields, contactName: "", contactEmail: "a@example.com" })?.field, "contactName");
   assert.equal(contactIssue({ ...fields, clientType: "corporate" })?.field, "corporateClient");
   assert.equal(contactIssue({ ...fields, contactEmail: "a@example" })?.field, "contactEmail");
   assert.equal(contactIssue({ ...fields, contactPhone: "01700000000" })?.field, "contactPhone");
   assert.equal(contactIssue({ ...fields, contactPhone: "+8801700000000" }), undefined);
   assert.equal(contactIssue({ ...fields, contactEmail: "a@example.com" }), undefined);
+  assert.equal(contactIssue({ ...fields, contactEmail: "a@example.com", contactPhone: "+8801700000000" }), undefined);
+  assert.equal(contactIssue({ ...fields, contactEmail: "a@example.com", contactPhone: "01700000000" })?.field, "contactPhone");
+  assert.equal(contactIssue({ ...fields, contactEmail: "a@example", contactPhone: "+8801700000000" })?.field, "contactEmail");
 });
 
 test("travel validation identifies the offending field and rejects invalid date order", () => {
