@@ -13,6 +13,7 @@ type Widget = {
     sitekey: string;
     action: string;
     language: TravelLanguage;
+    "response-field": boolean;
     callback: (token: string) => void;
     "expired-callback": () => void;
     "error-callback": () => void;
@@ -83,6 +84,8 @@ export default function InquiryForm({ siteKey, offer, language }: { siteKey: str
     try {
       const id = widget.render(container.current, {
         sitekey: siteKey, action: "travel_inquiry", language,
+        // Send the callback token only in the challenge field.
+        "response-field": false,
         callback: value => { setToken(value); setChallengeError(false); },
         "expired-callback": () => setToken(""),
         "error-callback": () => { setToken(""); setChallengeError(true); },
