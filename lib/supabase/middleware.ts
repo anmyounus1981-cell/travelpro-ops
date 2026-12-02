@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { travelLanguage, travelLanguageHeader } from "../travel-language";
 import { validateDeploymentEnvironment } from "../environment.mjs";
 import { supabasePublishableKey, supabaseUrl } from "./config";
 
@@ -59,7 +60,20 @@ export async function updateSession(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const routeIsPublic = isPublicRoute(pathname);
 
-  let response = NextResponse.next({ request });
+  const publicTravel = pathname === "/travel" || pathname === "/inquire";
+  const requestedLanguages = request.nextUrl.searchParams.getAll("lang");
+  const language = travelLanguage(
+    publicTravel && requestedLanguages.length === 1 ? requestedLanguages[0] : undefined,
+  );
+
+  function continueRequest() {
+    // Rebuild after Supabase refreshes request cookies and ignore caller-provided locale headers.
+    const headers = new Headers(request.headers);
+    headers.set(travelLanguageHeader, language);
+    return NextResponse.next({ request: { headers } });
+  }
+
+  let response = continueRequest();
 
   if (!supabaseUrl || !supabasePublishableKey) {
     if (routeIsPublic) {
@@ -85,7 +99,7 @@ export async function updateSession(request: NextRequest) {
               request.cookies.set(name, value),
             );
 
-            response = NextResponse.next({ request });
+            response = continueRequest();
 
             cookiesToSet.forEach(({ name, value, options }) =>
               response.cookies.set(name, value, options),

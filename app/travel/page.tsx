@@ -8,16 +8,25 @@ import { travelCopy, travelHref, travelLanguage } from "@/lib/travel-language";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "TravelPro Dhaka | Flights, Holidays & Executive Travel",
-  description: travelCopy.en.tagline,
+type TravelPageProps = {
+  searchParams: Promise<{ lang?: string | string[] }>;
 };
+
+export async function generateMetadata({ searchParams }: TravelPageProps): Promise<Metadata> {
+  const language = travelLanguage((await searchParams).lang);
+  return {
+    title: language === "bn"
+      ? "TravelPro Dhaka | কর্পোরেট ভ্রমণ পরামর্শ"
+      : "TravelPro Dhaka | Corporate Travel Consultancy",
+    description: travelCopy[language].lead,
+  };
+}
 
 function contactNumber(value: string | undefined) {
   return value && /^\+[1-9]\d{7,14}$/.test(value) ? value : null;
 }
 
-export default async function TravelPage({ searchParams }: { searchParams: Promise<{ lang?: string | string[] }> }) {
+export default async function TravelPage({ searchParams }: TravelPageProps) {
   const language = travelLanguage((await searchParams).lang);
   const copy = travelCopy[language];
   const inquiry = travelHref("/inquire", language);

@@ -1,3 +1,5 @@
+export const travelLanguageHeader = "x-travelpro-language";
+
 export type TravelLanguage = "en" | "bn";
 
 export function travelLanguage(value: unknown): TravelLanguage {
@@ -15,10 +17,10 @@ export const travelCopy = {
   en: {
     tagline: "Curated Airfare, Bespoke Holidays & Executive Travel Management.",
     offers: "Offers", whatsapp: "WhatsApp", call: "Call", inquire: "Inquire",
-    lead: "Business flights, private holidays and pilgrimage journeys, planned with a Dhaka-based travel specialist.",
+    lead: "Independent corporate travel consultancy based in Dhaka. We help businesses plan flights, executive travel and group trips.",
     plan: "Plan your journey", browse: "Browse offers", maldives: "Maldives",
     photo: "Overwater villas along a turquoise lagoon in the Maldives",
-    trust: ["20+ years of Sabre & Galileo GDS ticketing expertise", "Transparent pricing", "Dedicated executive support"],
+    trust: ["19+ years of Travelport & Sabre GDS ticketing expertise", "Transparent pricing", "Dedicated executive support"],
     offersTitle: "Find your next journey", offersIntro: "Flights, holidays, Umrah and visa support. Request current availability and a personalised quote.",
     unavailableOffers: "Offers are temporarily unavailable.", emptyOffers: "There are no published offers today.",
     quote: "Quote on request", ask: "Request a personalised quote", send: "Send a travel inquiry",
@@ -45,10 +47,10 @@ export const travelCopy = {
   bn: {
     tagline: "বাছাই করা বিমানভাড়া, আপনার মতো করে সাজানো ছুটি ও এক্সিকিউটিভ ভ্রমণ ব্যবস্থাপনা।",
     offers: "অফার", whatsapp: "হোয়াটসঅ্যাপ", call: "ফোন করুন", inquire: "জানতে চাই",
-    lead: "ব্যবসায়িক ফ্লাইট, ব্যক্তিগত ছুটি ও ধর্মীয় সফর পরিকল্পনায় ঢাকাভিত্তিক ভ্রমণ বিশেষজ্ঞের সহায়তা নিন।",
+    lead: "ঢাকাভিত্তিক স্বাধীন কর্পোরেট ট্রাভেল কনসালটেন্সি। ব্যবসায়িক ফ্লাইট, এক্সিকিউটিভ সফর ও দলগত ভ্রমণ পরিকল্পনায় আমরা প্রতিষ্ঠানগুলোকে সহায়তা করি।",
     plan: "ভ্রমণের পরিকল্পনা করুন", browse: "অফার দেখুন", maldives: "মালদ্বীপ",
     photo: "মালদ্বীপের নীল জলরাশির ওপর নির্মিত ভিলা",
-    trust: ["Sabre ও Galileo GDS টিকিটিংয়ে ২০ বছরের বেশি অভিজ্ঞতা", "স্বচ্ছ মূল্য", "এক্সিকিউটিভ ভ্রমণে নিবেদিত সহায়তা"],
+    trust: ["Travelport ও Sabre GDS টিকিটিংয়ে ১৯ বছরের বেশি অভিজ্ঞতা", "স্বচ্ছ মূল্য", "এক্সিকিউটিভ ভ্রমণে নিবেদিত সহায়তা"],
     offersTitle: "পরবর্তী গন্তব্য খুঁজুন", offersIntro: "ফ্লাইট, ছুটির প্যাকেজ, ওমরাহ ও ভিসা সহায়তা। আসন বা প্যাকেজের প্রাপ্যতা ও আপনার জন্য মূল্য জানতে অনুরোধ পাঠান।",
     unavailableOffers: "অফারগুলো সাময়িকভাবে দেখা যাচ্ছে না।", emptyOffers: "আজ কোনো প্রকাশিত অফার নেই।",
     quote: "অনুরোধে মূল্য জানানো হবে", ask: "আপনার জন্য মূল্য জানতে চান?", send: "ভ্রমণের অনুরোধ পাঠান",

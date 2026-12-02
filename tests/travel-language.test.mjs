@@ -21,3 +21,10 @@ test("both languages have matching form labels and localized validation", () => 
   assert.equal(travelCopy.bn.form.submit, "অনুরোধ পাঠান");
   assert.match(inquiryMessage("bn", "Enter a valid email address."), /ইমেইল/);
 });
+
+test("public storefront identifies the consultancy and its GDS expertise in both languages", () => {
+  assert.match(travelCopy.en.lead, /Independent corporate travel consultancy/);
+  assert.match(travelCopy.bn.lead, /স্বাধীন কর্পোরেট ট্রাভেল কনসালটেন্সি/);
+  assert.equal(travelCopy.en.trust[0], "19+ years of Travelport & Sabre GDS ticketing expertise");
+  assert.equal(travelCopy.bn.trust[0], "Travelport ও Sabre GDS টিকিটিংয়ে ১৯ বছরের বেশি অভিজ্ঞতা");
+});

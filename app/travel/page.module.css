@@ -31,7 +31,7 @@
   margin: 0;
   padding: 1rem clamp(1rem, 5vw, 5rem);
 }
-.brand { font: 400 clamp(1.5rem, 3vw, 2.1rem) "Instrument Serif", Georgia, serif; white-space: nowrap; }
+.brand { font: 400 clamp(1.5rem, 3vw, 2.1rem) "Instrument Serif", Georgia, serif; }
 .page .brand { color: var(--gold); }
 .hero {
   display: grid;
@@ -72,6 +72,16 @@
 .offerFooter a, .empty a, .footer > a:last-child { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
 .empty p { margin: 0 0 .65rem; }
 .footer { border-top: 1px solid #edcea033; background: #080d19; font-size: .88rem; flex-wrap: wrap; }
+@media (max-width: 480px) {
+  .nav { flex-wrap: wrap; }
+  .heroText { min-width: 0; padding-top: .75rem; }
+  .hero h1 { font-size: clamp(2.4rem, 10vw, 3rem); }
+  .page:lang(bn) h1 { font-size: clamp(1.8rem, 7.5vw, 2.25rem); }
+  .actions { width: 100%; gap: .55rem .8rem; }
+  .actions .primary { min-width: 0; justify-content: center; }
+  .photo { min-height: clamp(13rem, 63vw, 19rem); }
+  .offerFooter { flex-wrap: wrap; }
+}
 @media (min-width: 640px) { .trust { grid-template-columns: 1.45fr 1fr 1fr; } }
 @media (min-width: 801px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
